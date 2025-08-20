@@ -1,0 +1,59 @@
+{
+  "timestamp": 1755693747,
+  "organized_date": "2025-08-20 13:42:27",
+  "structure": {
+    "scripts/": {
+      "description": "All Python processing scripts",
+      "files": 203,
+      "subdirs": []
+    },
+    "outputs/": {
+      "description": "All generated campaign outputs",
+      "files": 530,
+      "subdirs": [
+        "images",
+        "quality_tests",
+        "archives",
+        "interactive"
+      ]
+    },
+    "assets/": {
+      "description": "Source images and reference materials",
+      "files": 5,
+      "subdirs": [
+        "references",
+        "faces_backup_1755687523",
+        "faces"
+      ]
+    },
+    "docs/": {
+      "description": "Documentation and instructions",
+      "files": 7210,
+      "subdirs": [
+        "instructions",
+        "development",
+        "_research",
+        "_prototypes",
+        "_ai-development",
+        "_legal",
+        "ai-image-prompts",
+        "legal"
+      ]
+    },
+    "environment/": {
+      "description": "Virtual environments and dependencies",
+      "files": 15799,
+      "subdirs": [
+        "photo-compositing-env"
+      ]
+    }
+  },
+  "file_counts": {
+    "scripts/": 203,
+    "outputs/": 530,
+    "assets/": 5,
+    "docs/": 7210,
+    "environment/": 15799
+  },
+  "migration_log": []
+}

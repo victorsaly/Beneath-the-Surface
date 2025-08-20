@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beneath the Surface - Realistic Medical Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+        }
+
+        .header h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            background: linear-gradient(45deg, #ffffff, #e0e0e0, #cccccc);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: subtleShift 4s ease-in-out infinite;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .header .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #b0b0b0;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .header .tagline {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: #ffffff;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes subtleShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .demo-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(145deg, #2a2a3e, #1e1e32);
+            padding: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .image-slider {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: grab;
+            user-select: none;
+            background: #000;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .image-slider:active {
+            cursor: grabbing;
+        }
+
+        .skull-image, .face-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: none;
+        }
+
+        .face-image {
+            clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+            z-index: 2;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #ffffff, #e0e0e0);
+            transform: translateX(-50%);
+            z-index: 3;
+            cursor: ew-resize;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+        }
+
+        .slider-handle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(45deg, #ffffff, #f0f0f0);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 
+                        0 0 20px rgba(255, 255, 255, 0.4);
+            border: 2px solid #333;
+        }
+
+        .slider-handle::after {
+            content: '←→';
+            position: absolute;
+            top: calc(50% + 35px);
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            animation: gentlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #ffffff, #e0e0e0);
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+            background: linear-gradient(45deg, #f8f8f8, #ffffff);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, #2a2a3e, #1e1e32);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffffff, #e0e0e0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .feature-description {
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+
+        .enhancement-info {
+            background: linear-gradient(145deg, #1e2a2a, #2a3535);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 4px solid #ffffff;
+        }
+
+        .enhancement-title {
+            color: #ffffff;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .enhancement-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .enhancement-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e0e0e0;
+        }
+
+        .enhancement-item::before {
+            content: '🏥';
+            font-size: 1.2rem;
+        }
+
+        .medical-note {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .medical-note-title {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .medical-note-text {
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .cta-description {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #ffffff, #e0e0e0);
+            color: #333;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.3);
+        }
+
+        .keyboard-hint {
+            text-align: center;
+            margin-top: 15px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .demo-container {
+                max-width: 90vw;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Beneath the Surface</h1>
+            <div class="subtitle">Different faces, same foundation</div>
+            <div class="tagline">Medical-Grade Interactive Demo</div>
+        </div>
+
+        <div class="demo-container">
+            <div class="image-slider" id="imageSlider">
+                <img src="realistic_skull_enhanced/realistic_skull_1755677200.png" alt="Human skull showing our shared anatomy" class="skull-image" id="skullImage">
+                <img src="realistic_skull_enhanced/realistic_face_1755677200.png" alt="Human face showing our external appearance" class="face-image" id="faceImage">
+                <div class="slider-handle" id="sliderHandle"></div>
+            </div>
+            
+            <div class="controls">
+                <button class="control-btn" onclick="animateReveal()">Medical Reveal</button>
+                <button class="control-btn" onclick="resetSlider()">Reset View</button>
+                <button class="control-btn" onclick="autoSlide()">Auto Demo</button>
+            </div>
+            
+            <div class="keyboard-hint">
+                💡 Tip: Use arrow keys ← → or drag the slider to explore the anatomical transition
+            </div>
+        </div>
+
+        <div class="medical-note">
+            <div class="medical-note-title">🏥 Medical-Grade Visualization</div>
+            <div class="medical-note-text">
+                This demonstration uses anatomically accurate bone structure with realistic coloring and medical-grade image processing. 
+                The black background provides authentic medical imaging aesthetics for maximum educational impact.
+            </div>
+        </div>
+
+        <div class="enhancement-info">
+            <div class="enhancement-title">
+                🦴 Realistic Medical Enhancement
+            </div>
+            <div class="enhancement-list">
+                <div class="enhancement-item">Black Background - Medical imaging authenticity</div>
+                <div class="enhancement-item">Smooth Surface - Noise-free bone appearance</div>
+                <div class="enhancement-item">Realistic Colors - Natural ivory/cream bone tones</div>
+                <div class="enhancement-item">Enhanced Neck - Better anatomical structure</div>
+                <div class="enhancement-item">5% Caricature - Enhanced facial characteristics</div>
+                <div class="enhancement-item">Zero Artifacts - Clean, professional presentation</div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🎭</div>
+                <div class="feature-title">Enhanced Face</div>
+                <div class="feature-description">
+                    Facial features enhanced with subtle 5% caricature effect for character while maintaining complete authenticity. 
+                    Zero skull bleed-through ensures pure facial presentation.
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🦴</div>
+                <div class="feature-title">Medical Realism</div>
+                <div class="feature-description">
+                    Anatomically accurate skull with pure black background, smooth bone surface, realistic ivory coloring, 
+                    and enhanced neck structure for medical-grade visualization.
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🏥</div>
+                <div class="feature-title">Professional Quality</div>
+                <div class="feature-description">
+                    Medical-grade image processing with noise reduction, contrast enhancement, and professional sharpening 
+                    for campaign-ready visual impact.
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <div class="cta-title">Take Part in "Beneath the Surface"</div>
+            <div class="cta-description">
+                This medical-grade demonstration reveals our shared humanity through anatomical truth. 
+                Beyond external differences lies the same human foundation that unites us all.
+            </div>
+            <button class="cta-button" onclick="window.open('https://www.standuptoracism.org.uk/', '_blank')">
+                Join the Movement
+            </button>
+        </div>
+    </div>
+
+    <script>
+        class RealisticImageSlider {
+            constructor() {
+                this.slider = document.getElementById('imageSlider');
+                this.handle = document.getElementById('sliderHandle');
+                this.faceImage = document.getElementById('faceImage');
+                this.isDragging = false;
+                this.animationId = null;
+                
+                this.init();
+            }
+            
+            init() {
+                // Mouse events
+                this.handle.addEventListener('mousedown', this.startDrag.bind(this));
+                document.addEventListener('mousemove', this.drag.bind(this));
+                document.addEventListener('mouseup', this.stopDrag.bind(this));
+                
+                // Touch events
+                this.handle.addEventListener('touchstart', this.startDrag.bind(this));
+                document.addEventListener('touchmove', this.drag.bind(this));
+                document.addEventListener('touchend', this.stopDrag.bind(this));
+                
+                // Click on slider
+                this.slider.addEventListener('click', this.handleClick.bind(this));
+                
+                // Keyboard events
+                document.addEventListener('keydown', this.handleKeyboard.bind(this));
+                
+                // Prevent default drag behavior
+                this.slider.addEventListener('dragstart', e => e.preventDefault());
+            }
+            
+            startDrag(e) {
+                this.isDragging = true;
+                this.slider.style.cursor = 'grabbing';
+                e.preventDefault();
+            }
+            
+            drag(e) {
+                if (!this.isDragging) return;
+                
+                const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+                if (!clientX) return;
+                
+                const rect = this.slider.getBoundingClientRect();
+                const x = clientX - rect.left;
+                const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+                
+                this.updateSlider(percentage);
+            }
+            
+            stopDrag() {
+                this.isDragging = false;
+                this.slider.style.cursor = 'grab';
+            }
+            
+            handleClick(e) {
+                if (this.isDragging) return;
+                
+                const rect = this.slider.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const percentage = (x / rect.width) * 100;
+                
+                this.animateToPosition(percentage);
+            }
+            
+            handleKeyboard(e) {
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    this.adjustSlider(-5);
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    this.adjustSlider(5);
+                } else if (e.key === ' ') {
+                    e.preventDefault();
+                    resetSlider();
+                }
+            }
+            
+            adjustSlider(delta) {
+                const currentPos = parseFloat(this.handle.style.left) || 50;
+                const newPos = Math.max(0, Math.min(100, currentPos + delta));
+                this.animateToPosition(newPos);
+            }
+            
+            updateSlider(percentage) {
+                this.handle.style.left = percentage + '%';
+                this.faceImage.style.clipPath = `polygon(0 0, ${percentage}% 0, ${percentage}% 100%, 0 100%)`;
+                
+                // Subtle glow effect for medical aesthetic
+                const intensity = Math.abs(percentage - 50) / 50;
+                this.handle.style.filter = `drop-shadow(0 0 ${8 + intensity * 12}px rgba(255, 255, 255, ${0.4 + intensity * 0.3}))`;
+            }
+            
+            animateToPosition(targetPercentage, duration = 800) {
+                const startPercentage = parseFloat(this.handle.style.left) || 50;
+                const startTime = performance.now();
+                
+                const animate = (currentTime) => {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easeProgress = this.easeInOutCubic(progress);
+                    
+                    const currentPercentage = startPercentage + (targetPercentage - startPercentage) * easeProgress;
+                    this.updateSlider(currentPercentage);
+                    
+                    if (progress < 1) {
+                        this.animationId = requestAnimationFrame(animate);
+                    }
+                };
+                
+                if (this.animationId) {
+                    cancelAnimationFrame(this.animationId);
+                }
+                this.animationId = requestAnimationFrame(animate);
+            }
+            
+            easeInOutCubic(t) {
+                return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+        }
+        
+        // Initialize the realistic slider
+        const realisticSlider = new RealisticImageSlider();
+        
+        // Control functions
+        function animateReveal() {
+            // Medical reveal animation - slower and more deliberate
+            realisticSlider.animateToPosition(0, 2000);
+            setTimeout(() => {
+                realisticSlider.animateToPosition(100, 2000);
+            }, 2500);
+            setTimeout(() => {
+                realisticSlider.animateToPosition(50, 1500);
+            }, 5500);
+        }
+        
+        function resetSlider() {
+            realisticSlider.animateToPosition(50, 800);
+        }
+        
+        function autoSlide() {
+            let position = 0;
+            const step = 1.5; // Slower for medical precision
+            const interval = setInterval(() => {
+                position += step;
+                if (position >= 100) {
+                    position = 100;
+                    setTimeout(() => {
+                        position = 0;
+                        const reverseInterval = setInterval(() => {
+                            position += step;
+                            realisticSlider.updateSlider(100 - position);
+                            if (position >= 100) {
+                                clearInterval(reverseInterval);
+                                realisticSlider.animateToPosition(50, 800);
+                            }
+                        }, 60);
+                    }, 800);
+                    clearInterval(interval);
+                    return;
+                }
+                realisticSlider.updateSlider(position);
+            }, 60);
+        }
+        
+        // Load images with error handling
+        window.addEventListener('load', () => {
+            const images = document.querySelectorAll('.skull-image, .face-image');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    console.error('Failed to load image:', this.src);
+                    this.style.backgroundColor = '#1a1a1a';
+                    this.style.display = 'flex';
+                    this.style.alignItems = 'center';
+                    this.style.justifyContent = 'center';
+                    this.innerHTML = '<div style="color: white; text-align: center;">Loading Medical Image...</div>';
+                });
+            });
+        });
+        
+        // Preload images for smooth performance
+        document.addEventListener('DOMContentLoaded', () => {
+            const imageUrls = [
+                'realistic_skull_enhanced/realistic_face_1755677200.png',
+                'realistic_skull_enhanced/realistic_skull_1755677200.png'
+            ];
+            
+            imageUrls.forEach(url => {
+                const img = new Image();
+                img.src = url;
+            });
+        });
+    </script>
+</body>
+</html>

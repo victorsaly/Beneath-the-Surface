@@ -1,0 +1,311 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Campaign Gallery - Skull & Face Combinations</title>
+            <style>
+                body {
+                    background: #1a1a1a;
+                    color: #ffffff;
+                    font-family: Arial, sans-serif;
+                    margin: 20px;
+                }
+                .header {
+                    text-align: center;
+                    margin-bottom: 30px;
+                }
+                .gallery {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                    gap: 20px;
+                    max-width: 1200px;
+                    margin: 0 auto;
+                }
+                .campaign-item {
+                    background: #2a2a2a;
+                    border-radius: 10px;
+                    padding: 15px;
+                    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+                }
+                .campaign-image {
+                    width: 100%;
+                    height: 300px;
+                    object-fit: cover;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    transition: transform 0.3s;
+                }
+                .campaign-image:hover {
+                    transform: scale(1.05);
+                }
+                .campaign-info {
+                    margin-top: 10px;
+                }
+                .campaign-title {
+                    font-size: 16px;
+                    font-weight: bold;
+                    color: #4CAF50;
+                    margin-bottom: 5px;
+                }
+                .campaign-details {
+                    font-size: 12px;
+                    color: #cccccc;
+                }
+                .modal {
+                    display: none;
+                    position: fixed;
+                    z-index: 1000;
+                    left: 0;
+                    top: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-color: rgba(0,0,0,0.9);
+                }
+                .modal-content {
+                    margin: auto;
+                    display: block;
+                    width: 90%;
+                    max-width: 800px;
+                    max-height: 90%;
+                    object-fit: contain;
+                }
+                .close {
+                    position: absolute;
+                    top: 15px;
+                    right: 35px;
+                    color: #f1f1f1;
+                    font-size: 40px;
+                    font-weight: bold;
+                    cursor: pointer;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <h1>🎯 Campaign Gallery - Skull & Face Combinations</h1>
+                <p>Click any image to view full size</p>
+            </div>
+            
+            <div class="gallery">
+        
+                <div class="campaign-item">
+                    <img src="../manual_symmetry_enforcement/PERFECT_HALF_SKULL_CAMPAIGN_1755644616.png" alt="PERFECT_HALF_SKULL_CAMPAIGN_1755644616.png" class="campaign-image" onclick="openModal('../manual_symmetry_enforcement/PERFECT_HALF_SKULL_CAMPAIGN_1755644616.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">manual_symmetry_enforcement</div>
+                        <div class="campaign-details">PERFECT_HALF_SKULL_CAMPAIGN_1755644616.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../manual_symmetry_enforcement/perfect_half_skull_1755644616.png" alt="perfect_half_skull_1755644616.png" class="campaign-image" onclick="openModal('../manual_symmetry_enforcement/perfect_half_skull_1755644616.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">manual_symmetry_enforcement</div>
+                        <div class="campaign-details">perfect_half_skull_1755644616.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../manual_symmetry_enforcement/PERFECT_SYMMETRY_BEST_HALF_standard_improved_1755644600.png" alt="PERFECT_SYMMETRY_BEST_HALF_standard_improved_1755644600.png" class="campaign-image" onclick="openModal('../manual_symmetry_enforcement/PERFECT_SYMMETRY_BEST_HALF_standard_improved_1755644600.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">manual_symmetry_enforcement</div>
+                        <div class="campaign-details">PERFECT_SYMMETRY_BEST_HALF_standard_improved_1755644600.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../manual_symmetry_enforcement/PERFECT_SYMMETRY_RIGHT_TO_LEFT_standard_improved_1755644600.png" alt="PERFECT_SYMMETRY_RIGHT_TO_LEFT_standard_improved_1755644600.png" class="campaign-image" onclick="openModal('../manual_symmetry_enforcement/PERFECT_SYMMETRY_RIGHT_TO_LEFT_standard_improved_1755644600.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">manual_symmetry_enforcement</div>
+                        <div class="campaign-details">PERFECT_SYMMETRY_RIGHT_TO_LEFT_standard_improved_1755644600.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../manual_symmetry_enforcement/PERFECT_SYMMETRY_LEFT_TO_RIGHT_standard_improved_1755644600.png" alt="PERFECT_SYMMETRY_LEFT_TO_RIGHT_standard_improved_1755644600.png" class="campaign-image" onclick="openModal('../manual_symmetry_enforcement/PERFECT_SYMMETRY_LEFT_TO_RIGHT_standard_improved_1755644600.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">manual_symmetry_enforcement</div>
+                        <div class="campaign-details">PERFECT_SYMMETRY_LEFT_TO_RIGHT_standard_improved_1755644600.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../symmetrical_skull_integration/SYMMETRICAL_SKULL_CAMPAIGN_standard_symmetrical_1755644388.png" alt="SYMMETRICAL_SKULL_CAMPAIGN_standard_symmetrical_1755644388.png" class="campaign-image" onclick="openModal('../symmetrical_skull_integration/SYMMETRICAL_SKULL_CAMPAIGN_standard_symmetrical_1755644388.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">symmetrical_skull_integration</div>
+                        <div class="campaign-details">SYMMETRICAL_SKULL_CAMPAIGN_standard_symmetrical_1755644388.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../symmetrical_skull_integration/flux_pro_ultra_symmetrical_skull_1755644387.png" alt="flux_pro_ultra_symmetrical_skull_1755644387.png" class="campaign-image" onclick="openModal('../symmetrical_skull_integration/flux_pro_ultra_symmetrical_skull_1755644387.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">symmetrical_skull_integration</div>
+                        <div class="campaign-details">flux_pro_ultra_symmetrical_skull_1755644387.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../symmetrical_skull_integration/flux_pro_symmetrical_facial_skull_1755644374.png" alt="flux_pro_symmetrical_facial_skull_1755644374.png" class="campaign-image" onclick="openModal('../symmetrical_skull_integration/flux_pro_symmetrical_facial_skull_1755644374.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">symmetrical_skull_integration</div>
+                        <div class="campaign-details">flux_pro_symmetrical_facial_skull_1755644374.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../symmetrical_skull_integration/perfect_symmetry_base_1755644361.png" alt="perfect_symmetry_base_1755644361.png" class="campaign-image" onclick="openModal('../symmetrical_skull_integration/perfect_symmetry_base_1755644361.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">symmetrical_skull_integration</div>
+                        <div class="campaign-details">perfect_symmetry_base_1755644361.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../precise_prompt_integration/PRECISE_INTEGRATION_CAMPAIGN_sdxl_1755644167.png" alt="PRECISE_INTEGRATION_CAMPAIGN_sdxl_1755644167.png" class="campaign-image" onclick="openModal('../precise_prompt_integration/PRECISE_INTEGRATION_CAMPAIGN_sdxl_1755644167.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">precise_prompt_integration</div>
+                        <div class="campaign-details">PRECISE_INTEGRATION_CAMPAIGN_sdxl_1755644167.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../precise_prompt_integration/PRECISE_INTEGRATION_CAMPAIGN_flux_pro_1755644167.png" alt="PRECISE_INTEGRATION_CAMPAIGN_flux_pro_1755644167.png" class="campaign-image" onclick="openModal('../precise_prompt_integration/PRECISE_INTEGRATION_CAMPAIGN_flux_pro_1755644167.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">precise_prompt_integration</div>
+                        <div class="campaign-details">PRECISE_INTEGRATION_CAMPAIGN_flux_pro_1755644167.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../precise_prompt_integration/PRECISE_INTEGRATION_CAMPAIGN_flux_dev_1755644166.png" alt="PRECISE_INTEGRATION_CAMPAIGN_flux_dev_1755644166.png" class="campaign-image" onclick="openModal('../precise_prompt_integration/PRECISE_INTEGRATION_CAMPAIGN_flux_dev_1755644166.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">precise_prompt_integration</div>
+                        <div class="campaign-details">PRECISE_INTEGRATION_CAMPAIGN_flux_dev_1755644166.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../precise_prompt_integration/sdxl_integrated_skull_1755644166.png" alt="sdxl_integrated_skull_1755644166.png" class="campaign-image" onclick="openModal('../precise_prompt_integration/sdxl_integrated_skull_1755644166.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">precise_prompt_integration</div>
+                        <div class="campaign-details">sdxl_integrated_skull_1755644166.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../precise_prompt_integration/flux_pro_integrated_skull_1755644155.png" alt="flux_pro_integrated_skull_1755644155.png" class="campaign-image" onclick="openModal('../precise_prompt_integration/flux_pro_integrated_skull_1755644155.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">precise_prompt_integration</div>
+                        <div class="campaign-details">flux_pro_integrated_skull_1755644155.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../precise_prompt_integration/flux_dev_integrated_skull_1755644141.png" alt="flux_dev_integrated_skull_1755644141.png" class="campaign-image" onclick="openModal('../precise_prompt_integration/flux_dev_integrated_skull_1755644141.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">precise_prompt_integration</div>
+                        <div class="campaign-details">flux_dev_integrated_skull_1755644141.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../background_removed_campaign/FINAL_CAMPAIGN_soft_background_1755640680.png" alt="FINAL_CAMPAIGN_soft_background_1755640680.png" class="campaign-image" onclick="openModal('../background_removed_campaign/FINAL_CAMPAIGN_soft_background_1755640680.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">background_removed_campaign</div>
+                        <div class="campaign-details">FINAL_CAMPAIGN_soft_background_1755640680.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../background_removed_campaign/FINAL_CAMPAIGN_campaign_background_1755640668.png" alt="FINAL_CAMPAIGN_campaign_background_1755640668.png" class="campaign-image" onclick="openModal('../background_removed_campaign/FINAL_CAMPAIGN_campaign_background_1755640668.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">background_removed_campaign</div>
+                        <div class="campaign-details">FINAL_CAMPAIGN_campaign_background_1755640668.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../background_removed_campaign/clean_skeleton_clean_campaign_blue_real_esrgan_1755640612_1755640667.png" alt="clean_skeleton_clean_campaign_blue_real_esrgan_1755640612_1755640667.png" class="campaign-image" onclick="openModal('../background_removed_campaign/clean_skeleton_clean_campaign_blue_real_esrgan_1755640612_1755640667.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">background_removed_campaign</div>
+                        <div class="campaign-details">clean_skeleton_clean_campaign_blue_real_esrgan_1755640612_1755640667.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../background_removed_campaign/FINAL_CAMPAIGN_light_background_1755640655.png" alt="FINAL_CAMPAIGN_light_background_1755640655.png" class="campaign-image" onclick="openModal('../background_removed_campaign/FINAL_CAMPAIGN_light_background_1755640655.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">background_removed_campaign</div>
+                        <div class="campaign-details">FINAL_CAMPAIGN_light_background_1755640655.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../background_removed_campaign/FINAL_CAMPAIGN_white_background_1755640642.png" alt="FINAL_CAMPAIGN_white_background_1755640642.png" class="campaign-image" onclick="openModal('../background_removed_campaign/FINAL_CAMPAIGN_white_background_1755640642.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">background_removed_campaign</div>
+                        <div class="campaign-details">FINAL_CAMPAIGN_white_background_1755640642.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../background_removed_campaign/clean_campaign_blue_real_esrgan_1755640612.png" alt="clean_campaign_blue_real_esrgan_1755640612.png" class="campaign-image" onclick="openModal('../background_removed_campaign/clean_campaign_blue_real_esrgan_1755640612.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">background_removed_campaign</div>
+                        <div class="campaign-details">clean_campaign_blue_real_esrgan_1755640612.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../futuristic_campaign_output/futuristic_session_1755636738/Image_futuristic_composite.png" alt="Image_futuristic_composite.png" class="campaign-image" onclick="openModal('../futuristic_campaign_output/futuristic_session_1755636738/Image_futuristic_composite.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">futuristic_campaign_output</div>
+                        <div class="campaign-details">Image_futuristic_composite.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../campaign_output/session_1755636223/campaign_gallery.png" alt="campaign_gallery.png" class="campaign-image" onclick="openModal('../campaign_output/session_1755636223/campaign_gallery.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">campaign_output</div>
+                        <div class="campaign-details">campaign_gallery.png</div>
+                    </div>
+                </div>
+            
+                <div class="campaign-item">
+                    <img src="../campaign_output/session_1755636223/Image_half_composite.png" alt="Image_half_composite.png" class="campaign-image" onclick="openModal('../campaign_output/session_1755636223/Image_half_composite.png')">
+                    <div class="campaign-info">
+                        <div class="campaign-title">campaign_output</div>
+                        <div class="campaign-details">Image_half_composite.png</div>
+                    </div>
+                </div>
+            
+            </div>
+            
+            <!-- Modal for full-size images -->
+            <div id="myModal" class="modal">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <img class="modal-content" id="modalImg">
+            </div>
+            
+            <script>
+                function openModal(src) {
+                    document.getElementById('myModal').style.display = 'block';
+                    document.getElementById('modalImg').src = src;
+                }
+                
+                function closeModal() {
+                    document.getElementById('myModal').style.display = 'none';
+                }
+                
+                // Close modal when clicking outside image
+                window.onclick = function(event) {
+                    var modal = document.getElementById('myModal');
+                    if (event.target == modal) {
+                        closeModal();
+                    }
+                }
+            </script>
+        </body>
+        </html>
+        

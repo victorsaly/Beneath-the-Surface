@@ -1,0 +1,296 @@
+# 🤖 FaceCampaign .gitignore
+# Professional-grade ignore rules for AI campaign development
+
+# ===== PYTHON =====
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+environment/*/
+*-env/
+photo-compositing-env/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# poetry
+poetry.lock
+
+# ===== AI & MACHINE LEARNING =====
+# Model files
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.joblib
+*.model
+*.weights
+*.ckpt
+*.safetensors
+
+# Dataset files
+*.csv
+*.tsv
+*.json
+*.jsonl
+*.npy
+*.npz
+*.hdf5
+
+# AI API Keys and secrets
+.env.local
+.env.production
+.env.development
+secrets.json
+config/secrets/
+api_keys.txt
+replicate_token.txt
+openai_key.txt
+
+# ===== IMAGE & MEDIA FILES =====
+# Large image files
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+*.tif
+*.webp
+*.ico
+*.svg
+
+# Except essential reference images
+!assets/references/sample_skeleton.png
+!assets/faces/example_face.jpg
+!docs/**/*.png
+!docs/**/*.jpg
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.flv
+*.wmv
+*.webm
+
+# Audio files
+*.mp3
+*.wav
+*.flac
+*.aac
+*.ogg
+
+# ===== CAMPAIGN OUTPUTS =====
+# Generated campaign images (too large for git)
+outputs/images/*.png
+outputs/images/*.jpg
+outputs/archives/**/*.png
+outputs/archives/**/*.jpg
+outputs/quality_tests/**/*.png
+outputs/quality_tests/**/*.jpg
+
+# Keep directory structure but ignore large files
+outputs/images/.gitkeep
+outputs/archives/.gitkeep
+outputs/quality_tests/.gitkeep
+
+# Interactive demo assets
+outputs/interactive/*.png
+outputs/interactive/*.jpg
+
+# Except final demo files
+!outputs/interactive/final_demo.html
+!outputs/interactive/campaign_slider.html
+
+# ===== BACKUP & TEMPORARY FILES =====
+# Script backups (auto-generated)
+*_backup_*.py
+*_path_backup_*.py
+*.py.bak
+*.py.backup
+
+# Temporary files
+*.tmp
+*.temp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log files
+*.log
+*.out
+logs/
+*.log.*
+
+# ===== DEVELOPMENT & BUILD =====
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-*
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Node.js (for future web development)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+
+# Next.js (for MVP web interface)
+.next/
+out/
+
+# ===== SENSITIVE DATA =====
+# API keys and credentials
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Configuration with sensitive data
+config/production.json
+config/secrets.json
+
+# ===== PROJECT SPECIFIC =====
+# Large experimental outputs
+experiments/
+test_runs/
+benchmarks/
+
+# Temporary organization files
+organization_temp/
+migration_backup/
+
+# Large AI model downloads
+models/
+checkpoints/
+pretrained/
+
+# User-specific campaign data
+user_uploads/
+user_campaigns/
+personal_images/
+
+# ===== KEEP IMPORTANT FILES =====
+# Ensure critical files are not ignored
+!README.md
+!.github/
+!.gitignore
+!scripts/organize_project.py
+!scripts/organize_markdown.py
+!scripts/update_path_references.py
+!scripts/script_inventory_generator.py
+!scripts/cleanup_backups.py
+!organization_map.json
+!docs/development/
+!docs/development/script-inventory.md
+!docs/instructions/
+
+# ===== AZURE & DEPLOYMENT =====
+# Azure deployment files (future)
+.azure/
+azure-pipelines.yml.bak
+
+# Docker (future containerization)
+Dockerfile.bak
+docker-compose.override.yml
+
+# Terraform (future infrastructure)
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# ===== NOTES =====
+# This .gitignore is designed to:
+# 1. Keep the repository clean and focused
+# 2. Exclude large AI-generated images
+# 3. Protect sensitive API keys and credentials
+# 4. Maintain project organization structure
+# 5. Allow for future web development (Nuxt.js)
+# 6. Support professional team collaboration

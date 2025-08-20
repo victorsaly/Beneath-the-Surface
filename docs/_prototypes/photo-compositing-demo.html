@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beneath the Surface - Photo Compositing Proof of Concept</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #ff6b35;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #cccccc;
+            font-size: 18px;
+        }
+        
+        .upload-section {
+            background: #2a2a2a;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .upload-area {
+            border: 3px dashed #ff6b35;
+            border-radius: 15px;
+            padding: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            background: rgba(255, 107, 53, 0.1);
+        }
+        
+        .upload-area.dragover {
+            background: rgba(255, 107, 53, 0.2);
+        }
+        
+        #photoUpload {
+            display: none;
+        }
+        
+        .preview-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .preview-box {
+            background: #2a2a2a;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .preview-box h3 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+        }
+        
+        .preview-image {
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #444;
+        }
+        
+        .preview-image img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+        }
+        
+        .controls {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #e55a2e;
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .progress {
+            background: #2a2a2a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .progress-bar {
+            background: #444;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: #ff6b35;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .results {
+            background: #2a2a2a;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            display: none;
+        }
+        
+        .campaign-message {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .campaign-message h2 {
+            margin-bottom: 15px;
+        }
+        
+        .campaign-message p {
+            font-size: 18px;
+            margin-bottom: 0;
+        }
+        
+        .skeleton-placeholder {
+            width: 100%;
+            height: 300px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #444;
+            position: relative;
+        }
+        
+        .skeleton-placeholder::before {
+            content: "💀";
+            font-size: 80px;
+            opacity: 0.5;
+        }
+        
+        @media (max-width: 768px) {
+            .preview-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Beneath the Surface</h1>
+            <p>"Different faces, same foundation" - Anti-Racism Campaign</p>
+            <p><em>Photo Compositing Proof of Concept</em></p>
+        </div>
+
+        <div class="upload-section">
+            <div class="upload-area" onclick="document.getElementById('photoUpload').click()">
+                <h3>📸 Upload Your Photo</h3>
+                <p>Drag and drop your photo here, or click to browse</p>
+                <p><small>Your photo is processed locally - never uploaded to any server</small></p>
+            </div>
+            <input type="file" id="photoUpload" accept="image/*">
+        </div>
+
+        <div class="preview-section">
+            <div class="preview-box">
+                <h3>1. Original Photo</h3>
+                <div class="preview-image" id="originalPreview">
+                    <span style="color: #666;">Upload a photo to begin</span>
+                </div>
+            </div>
+            
+            <div class="preview-box">
+                <h3>2. Anatomical Skeleton</h3>
+                <div class="skeleton-placeholder">
+                    <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); color: #666; font-size: 12px;">
+                        High-quality medical illustration
+                    </div>
+                </div>
+            </div>
+            
+            <div class="preview-box">
+                <h3>3. Campaign Result</h3>
+                <div class="preview-image" id="resultPreview">
+                    <span style="color: #666;">Generate to see result</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="generateBtn" onclick="generateCampaignImage()" disabled>
+                🎨 Generate Campaign Image
+            </button>
+            <button class="btn" id="downloadBtn" onclick="downloadResult()" disabled>
+                💾 Download Result
+            </button>
+            <button class="btn" id="shareBtn" onclick="shareResult()" disabled>
+                📱 Share on Social Media
+            </button>
+        </div>
+
+        <div class="progress" id="progressSection">
+            <h3>Processing Your Image...</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="progressText">Initializing...</p>
+        </div>
+
+        <div class="results" id="resultsSection">
+            <h2>✅ Campaign Image Generated!</h2>
+            <p>Your personalized "Beneath the Surface" campaign image is ready.</p>
+            <p>This demonstrates how photo compositing preserves your authentic appearance while delivering a powerful anti-racism message.</p>
+        </div>
+
+        <div class="campaign-message">
+            <h2>The Science of Equality</h2>
+            <p>Beneath our different appearances, we all share the same fundamental human structure. This campaign uses your authentic photo to demonstrate that at our core, we are truly equal.</p>
+        </div>
+    </div>
+
+    <script>
+        let uploadedPhoto = null;
+        let resultCanvas = null;
+
+        // Setup file upload handling
+        document.getElementById('photoUpload').addEventListener('change', handleFileUpload);
+        
+        // Setup drag and drop
+        const uploadArea = document.querySelector('.upload-area');
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileUpload({target: {files: files}});
+            }
+        });
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                alert('Please upload an image file.');
+                return;
+            }
+
+            // Store uploaded photo
+            uploadedPhoto = file;
+
+            // Display preview
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const originalPreview = document.getElementById('originalPreview');
+                originalPreview.innerHTML = `<img src="${e.target.result}" alt="Uploaded photo">`;
+                
+                // Enable generate button
+                document.getElementById('generateBtn').disabled = false;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function generateCampaignImage() {
+            if (!uploadedPhoto) {
+                alert('Please upload a photo first.');
+                return;
+            }
+
+            // Show progress
+            document.getElementById('progressSection').style.display = 'block';
+            document.getElementById('generateBtn').disabled = true;
+
+            // Simulate processing steps
+            simulateProcessing();
+        }
+
+        function simulateProcessing() {
+            const steps = [
+                {text: "Analyzing uploaded photo...", progress: 20},
+                {text: "Detecting face boundaries...", progress: 40},
+                {text: "Processing background removal...", progress: 60},
+                {text: "Compositing with skeleton imagery...", progress: 80},
+                {text: "Finalizing campaign image...", progress: 100}
+            ];
+
+            let currentStep = 0;
+
+            function processStep() {
+                if (currentStep < steps.length) {
+                    const step = steps[currentStep];
+                    document.getElementById('progressText').textContent = step.text;
+                    document.getElementById('progressFill').style.width = step.progress + '%';
+                    
+                    currentStep++;
+                    setTimeout(processStep, 1000);
+                } else {
+                    // Complete processing
+                    setTimeout(completeProcessing, 500);
+                }
+            }
+
+            processStep();
+        }
+
+        function completeProcessing() {
+            // Create a mock result (in production, this would be the actual composited image)
+            createMockResult();
+
+            // Hide progress, show results
+            document.getElementById('progressSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'block';
+            
+            // Enable buttons
+            document.getElementById('generateBtn').disabled = false;
+            document.getElementById('downloadBtn').disabled = false;
+            document.getElementById('shareBtn').disabled = false;
+        }
+
+        function createMockResult() {
+            // Create a canvas for the mock result
+            const canvas = document.createElement('canvas');
+            canvas.width = 600;
+            canvas.height = 400;
+            const ctx = canvas.getContext('2d');
+
+            // Create mock split-face effect
+            ctx.fillStyle = '#1a1a1a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Left half - user photo placeholder
+            ctx.fillStyle = '#ff6b35';
+            ctx.fillRect(0, 0, canvas.width / 2, canvas.height);
+            ctx.fillStyle = 'white';
+            ctx.font = '24px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Your Face', canvas.width / 4, canvas.height / 2);
+
+            // Right half - skeleton placeholder
+            ctx.fillStyle = '#2a2a2a';
+            ctx.fillRect(canvas.width / 2, 0, canvas.width / 2, canvas.height);
+            ctx.fillStyle = 'white';
+            ctx.font = '48px Arial';
+            ctx.fillText('💀', canvas.width * 3/4, canvas.height / 2 + 20);
+
+            // Center line
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2, 0);
+            ctx.lineTo(canvas.width / 2, canvas.height);
+            ctx.stroke();
+
+            // Display result
+            const resultPreview = document.getElementById('resultPreview');
+            resultPreview.innerHTML = `<img src="${canvas.toDataURL()}" alt="Campaign result">`;
+            
+            resultCanvas = canvas;
+        }
+
+        function downloadResult() {
+            if (!resultCanvas) {
+                alert('Please generate an image first.');
+                return;
+            }
+
+            // Create download link
+            const link = document.createElement('a');
+            link.download = 'beneath-the-surface-campaign.png';
+            link.href = resultCanvas.toDataURL();
+            link.click();
+        }
+
+        function shareResult() {
+            if (!resultCanvas) {
+                alert('Please generate an image first.');
+                return;
+            }
+
+            // Create share text
+            const shareText = "I just created my 'Beneath the Surface' campaign image - showing that different faces share the same foundation. Join the movement against racism! #BeneathTheSurface #AntiRacism #WeAreEqual";
+            
+            // Check if Web Share API is available
+            if (navigator.share) {
+                // Convert canvas to blob for sharing
+                resultCanvas.toBlob((blob) => {
+                    const file = new File([blob], 'beneath-the-surface.png', {type: 'image/png'});
+                    navigator.share({
+                        title: 'Beneath the Surface Campaign',
+                        text: shareText,
+                        files: [file]
+                    }).catch(console.error);
+                });
+            } else {
+                // Fallback - copy text to clipboard
+                navigator.clipboard.writeText(shareText).then(() => {
+                    alert('Campaign message copied to clipboard! You can now paste it when sharing your downloaded image on social media.');
+                });
+            }
+        }
+    </script>
+</body>
+</html>

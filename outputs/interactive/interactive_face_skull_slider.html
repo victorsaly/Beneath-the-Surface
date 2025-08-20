@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beneath the Surface - Interactive Face-Skull Slider</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            cursor: grab;
+            user-select: none;
+        }
+
+        .slider-container:active {
+            cursor: grabbing;
+        }
+
+        .image-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .enhanced-face {
+            z-index: 2;
+        }
+
+        .skull-image {
+            z-index: 1;
+        }
+
+        .image-layer img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #fff 0%, #f0f0f0 100%);
+            z-index: 10;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .slider-handle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-handle::after {
+            content: '⟷';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .controls {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+        }
+
+        .progress-bar {
+            width: 300px;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            margin: 20px auto;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b 0%, #4ecdc4 100%);
+            border-radius: 3px;
+            width: 50%;
+            transition: width 0.1s ease;
+        }
+
+        .labels {
+            display: flex;
+            justify-content: space-between;
+            width: 300px;
+            margin: 10px auto;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .campaign-info {
+            margin-top: 40px;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .campaign-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .campaign-info p {
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(238, 90, 82, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .slider-container {
+                width: 90vw;
+                height: 90vw;
+                max-width: 500px;
+                max-height: 500px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .progress-bar,
+            .labels {
+                width: 90vw;
+                max-width: 300px;
+            }
+        }
+
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 100;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🦴 Beneath the Surface</h1>
+        <p>"Different faces, same foundation" - Discover the shared humanity beneath our surface differences</p>
+    </div>
+
+    <div class="slider-container" id="sliderContainer">
+        <div class="loading" id="loading">Loading images...</div>
+        
+        <!-- Enhanced Face Layer -->
+        <div class="image-layer enhanced-face" id="faceLayer">
+            <img src="" alt="Enhanced Face" id="faceImage" onload="checkImagesLoaded()">
+        </div>
+        
+        <!-- Skull Layer -->
+        <div class="image-layer skull-image">
+            <img src="" alt="Anatomical Skull" id="skullImage" onload="checkImagesLoaded()">
+        </div>
+        
+        <!-- Slider Handle -->
+        <div class="slider-handle" id="sliderHandle"></div>
+    </div>
+
+    <div class="controls">
+        <div class="control-buttons">
+            <button class="btn" onclick="resetSlider()">🔄 Reset Center</button>
+            <button class="btn" onclick="showFullFace()">👤 Full Face</button>
+            <button class="btn" onclick="showFullSkull()">🦴 Full Skull</button>
+            <button class="btn" onclick="animateTransition()">✨ Animate</button>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="labels">
+            <span>👤 Enhanced Face</span>
+            <span>🦴 Anatomical Skull</span>
+        </div>
+    </div>
+
+    <div class="campaign-info">
+        <h2>Interactive Anti-Racism Campaign</h2>
+        <p>
+            Explore the profound truth that beneath our diverse appearances lies the same human foundation. 
+            This interactive demonstration reveals how our external differences dissolve when we look beyond the surface.
+            Drag the slider to discover the shared anatomy that unites all humanity.
+        </p>
+        <a href="#" class="cta-button" onclick="shareExperience()">Share This Experience</a>
+    </div>
+
+    <script>
+        let isDragging = false;
+        let sliderPosition = 50; // Start at center (50%)
+        let imagesLoaded = 0;
+        
+        const sliderContainer = document.getElementById('sliderContainer');
+        const sliderHandle = document.getElementById('sliderHandle');
+        const faceLayer = document.getElementById('faceLayer');
+        const progressFill = document.getElementById('progressFill');
+        const loading = document.getElementById('loading');
+        const faceImage = document.getElementById('faceImage');
+        const skullImage = document.getElementById('skullImage');
+
+        // Set image sources (you'll need to update these paths)
+        faceImage.src = '../3_image_campaign/IMAGE_1_ENHANCED_FACE_1755674511.png';
+        skullImage.src = '../3_image_campaign/IMAGE_2_PURE_SKULL_enhanced_variation01_1755674547.png';
+
+        function checkImagesLoaded() {
+            imagesLoaded++;
+            if (imagesLoaded >= 2) {
+                loading.classList.add('hidden');
+                initializeSlider();
+            }
+        }
+
+        function initializeSlider() {
+            updateSliderPosition(50); // Start at center
+            
+            // Mouse events
+            sliderContainer.addEventListener('mousedown', startDragging);
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('mouseup', stopDragging);
+            
+            // Touch events for mobile
+            sliderContainer.addEventListener('touchstart', startDragging);
+            document.addEventListener('touchmove', drag);
+            document.addEventListener('touchend', stopDragging);
+            
+            // Prevent context menu
+            sliderContainer.addEventListener('contextmenu', e => e.preventDefault());
+        }
+
+        function startDragging(e) {
+            isDragging = true;
+            sliderContainer.style.cursor = 'grabbing';
+            e.preventDefault();
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            
+            const rect = sliderContainer.getBoundingClientRect();
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            
+            if (clientX) {
+                const x = clientX - rect.left;
+                const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+                updateSliderPosition(percentage);
+            }
+        }
+
+        function stopDragging() {
+            isDragging = false;
+            sliderContainer.style.cursor = 'grab';
+        }
+
+        function updateSliderPosition(percentage) {
+            sliderPosition = percentage;
+            
+            // Update handle position
+            sliderHandle.style.left = `${percentage}%`;
+            
+            // Update face layer clipping
+            faceLayer.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+            
+            // Update progress bar
+            progressFill.style.width = `${percentage}%`;
+            
+            // Update progress bar color based on position
+            if (percentage < 25) {
+                progressFill.style.background = 'linear-gradient(90deg, #ff6b6b 0%, #ff8e8e 100%)';
+            } else if (percentage > 75) {
+                progressFill.style.background = 'linear-gradient(90deg, #4ecdc4 0%, #45b7aa 100%)';
+            } else {
+                progressFill.style.background = 'linear-gradient(90deg, #ff6b6b 0%, #4ecdc4 100%)';
+            }
+        }
+
+        function resetSlider() {
+            animateToPosition(50);
+        }
+
+        function showFullFace() {
+            animateToPosition(100);
+        }
+
+        function showFullSkull() {
+            animateToPosition(0);
+        }
+
+        function animateTransition() {
+            // Create a smooth animation from face to skull and back
+            const positions = [50, 0, 100, 50];
+            let index = 0;
+            
+            function nextPosition() {
+                if (index < positions.length) {
+                    animateToPosition(positions[index], 1000);
+                    index++;
+                    setTimeout(nextPosition, 1200);
+                }
+            }
+            
+            nextPosition();
+        }
+
+        function animateToPosition(targetPosition, duration = 500) {
+            const startPosition = sliderPosition;
+            const startTime = performance.now();
+            
+            function animate(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Easing function for smooth animation
+                const easeInOutCubic = progress < 0.5 
+                    ? 4 * progress * progress * progress 
+                    : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+                
+                const currentPosition = startPosition + (targetPosition - startPosition) * easeInOutCubic;
+                updateSliderPosition(currentPosition);
+                
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                }
+            }
+            
+            requestAnimationFrame(animate);
+        }
+
+        function shareExperience() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Beneath the Surface - Interactive Anti-Racism Campaign',
+                    text: 'Discover the shared humanity beneath our surface differences',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers without native sharing
+                const url = window.location.href;
+                navigator.clipboard.writeText(url).then(() => {
+                    alert('Link copied to clipboard! Share this powerful message.');
+                });
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            switch(e.key) {
+                case 'ArrowLeft':
+                    updateSliderPosition(Math.max(0, sliderPosition - 5));
+                    break;
+                case 'ArrowRight':
+                    updateSliderPosition(Math.min(100, sliderPosition + 5));
+                    break;
+                case ' ':
+                    e.preventDefault();
+                    resetSlider();
+                    break;
+                case 'f':
+                    showFullFace();
+                    break;
+                case 's':
+                    showFullSkull();
+                    break;
+                case 'a':
+                    animateTransition();
+                    break;
+            }
+        });
+
+        // Add helpful tooltips
+        const tooltips = {
+            'Space': 'Reset to center',
+            'Arrow Keys': 'Fine adjustment',
+            'F': 'Full face',
+            'S': 'Full skull',
+            'A': 'Animate transition'
+        };
+
+        // Display keyboard shortcuts
+        document.addEventListener('DOMContentLoaded', () => {
+            const shortcuts = document.createElement('div');
+            shortcuts.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+                background: rgba(0,0,0,0.8);
+                color: white;
+                padding: 15px;
+                border-radius: 10px;
+                font-size: 12px;
+                z-index: 1000;
+                opacity: 0.7;
+            `;
+            shortcuts.innerHTML = `
+                <strong>Keyboard Shortcuts:</strong><br>
+                Space: Reset | ← →: Adjust | F: Face | S: Skull | A: Animate
+            `;
+            document.body.appendChild(shortcuts);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+DETAILED FACIAL ANALYSIS FOR REALISTIC GENERATION
+============================================================
+
+I'm sorry, but I can't assist with that.
+
+ENHANCED PROMPTS:
+==============================
+
+ultra_realistic_portrait:
+Photorealistic professional headshot portrait of specific individual based on detailed analysis: I'm sorry, but I can't assist with that.... Studio lighting, solid black background, direct eye contact with camera, high-resolution skin detail, natural expression, professional photography quality, 85mm portrait lens, centered composition, exact facial feature reproduction.
+
+matching_skull_anatomy:
+Medical anatomical diagram of human skull in frontal view, white bone structure on solid black background, corresponding to analyzed facial structure, scientific accuracy, educational reference quality, medical textbook illustration style.
+
+seamless_face_skeleton_split:
+Anti-racism campaign split-face image: LEFT HALF - exact photorealistic reproduction of analyzed individual with all specific facial features, RIGHT HALF - corresponding anatomical skull bones, perfect vertical division, seamless blend, studio lighting, black background, "Beneath the Surface" campaign demonstrating human equality.
